@@ -1,0 +1,287 @@
+/* ===================================================================
+  1. VARIABLES 
+  =================================================================== */
+:root {
+  --colorPrimario: #121417; /*rbg18,20,23 - cmyk22,13,0,91 Máximo 60% */
+  --colorSecundario: #d9dce1; /* rgb217,220,225 - cmyk 4,2,0,12 Máximo 30% */
+  --colorTerciario: #ff5a1f; /* RGB 255,90,31 - CMYK 0,65,88,0 Máximo 10% */
+  --superficie: color-mix(
+    in srgb,
+    var(--colorSecundario) 6%,
+    var(--colorPrimario)
+  );
+  --linea: color-mix(in srgb, var(--colorSecundario) 18%, transparent);
+  --fuente: "Lexend", sans-serif;
+  --fuenteQuick: "Quicksand", sans-serif;
+}
+
+/* ==============================================================
+  2. BASE RESET
+  ============================================================== */
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background-color: var(--colorPrimario);
+  color: var(--colorSecundario);
+  font-family: var(--fuenteQuick);
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+input,
+select,
+button {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  font-size: 1.6rem;
+}
+input,
+select {
+  background-color: var(--colorPrimario);
+  color: var(--colorSecundario);
+}
+button {
+  background-color: var(--colorTerciario);
+  color: var(--colorPrimario);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+/* ==========================================================================
+   3. LAYOUT GLOBAL (Prefijo .l- para contenedores macro)
+   ========================================================================== */
+.l-container {
+  width: 100%;
+  max-width: 120rem; /* 1200px */
+  margin-inline: auto;
+  padding-inline: var(--space-sm);
+}
+
+/* ==========================================================================
+   4. COMPONENTES & SECCIONES (Metodología BEM + Mobile-First)
+   ========================================================================== */
+
+/* --- COMPONENTE GENÉRICO: Botón (.btn) --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 1.2rem 2.4rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* --- COMPONENTE LISTA DE NÚMEROS --- */
+.liston {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  row-gap: 1.5rem;
+}
+
+.liston__item {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  column-gap: 1.5rem;
+  align-items: start;
+}
+.liston__number {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--colorTerciario);
+  color: var(--colorTerciario);
+  font-weight: 800;
+}
+.liston__palabra {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.liston__texto {
+  opacity: 0.8;
+  font-size: 1.5rem;
+}
+
+/************** 4.1 SECCION HEADER ***************/
+.cabecera__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.cabecera__titulo,
+.cabecera__slogan {
+  margin: 0;
+  user-select: none;
+}
+.cabecera__titulo {
+  font-size: 3rem;
+}
+.cabecera__slogan {
+  color: var(--colorSecundario);
+  font-size: 1.1rem;
+}
+
+.nav__lista {
+  background-color: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  column-gap: 0.35rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0.5rem;
+}
+.nav__btn {
+  font: inherit;
+  font-weight: 900;
+  color: var(--colorSecundario);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 1rem 0;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+  font-size: 1.4rem;
+}
+.nav__btn:hover {
+  background: color-mix(in srgb, var(--colorSecundario) 12%, transparent);
+}
+.nav__btn[aria-selected="true"] {
+  background: var(--colorTerciario);
+  color: var(--colorPrimario);
+}
+
+/********************** 4.2 SECCIÓN MAIN ******************************/
+.contenido {
+  max-width: 520px;
+  margin: 24px auto;
+  font-size: 1.6rem;
+}
+.contenido__seccion {
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+}
+/* Asegura que cualquier sección con [hidden] desaparezca aunque tenga display: flex o grid */
+.contenido__seccion[hidden] {
+  display: none;
+}
+.contenido__titulo {
+  margin: 0;
+}
+.contenido__parrafo {
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+.contenido__pie {
+  /* font-weight: bold; */
+  font-style: italic;
+}
+
+/* PARTE NUEVA DE CSS PARA LA VISTA DE CREAR */
+
+.hidden {
+  display: none !important;
+}
+
+#buscar-juego {
+  margin-bottom: 0.5rem;
+}
+
+.form-ayuda,
+.aviso-caducidad {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+.requisitos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.requisito-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.codigo-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+}

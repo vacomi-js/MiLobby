@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiLobby</title>
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
+      rel="stylesheet"
+    /> -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="cabecera">
+      <hgroup class="cabecera__marca">
+        <h1 class="cabecera__titulo">MiLobby</h1>
+        <p class="cabecera__slogan">Organiza. Invita. Juega.</p>
+      </hgroup>
+      <!-- Bloque BEM independiente para la navegación -->
+      <nav class="nav" aria-label="Vistas principales">
+        <div class="nav__lista" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            class="nav__btn"
+            aria-selected="false"
+            aria-controls="vista-info"
+          >
+            Información
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="nav__btn"
+            aria-selected="true"
+            aria-controls="vista-crear"
+          >
+            Crear
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="nav__btn"
+            aria-selected="false"
+            aria-controls="vista-unirse"
+          >
+            Unirse
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="contenido">
+      <!-- Cada vista es su propio Bloque BEM -->
+      <section
+        class="contenido__seccion vista-info"
+        id="vista-info"
+        role="tabpanel"
+        hidden
+      >
+        <!-- Contenido de Info -->
+        <h2 class="contenido__titulo">¿Qué es MiLobby?</h2>
+        <p class="contenido__parrafo">
+          Es un espacio independiente diseñado para que los streamers o
+          creadores de contenido gestionen sus partidas con espectadores,
+          seguidores o con las personas que elijan. Compatible con cualquier
+          juego y plataforma de transmisión.
+        </p>
+        <ol class="liston">
+          <li class="liston__item">
+            <span class="liston__number">1</span>
+            <div>
+              <strong class="liston__palabra">Organiza</strong
+              ><span class="liston__texto"
+                >Crea un espacio a tu gusto y define tus propias reglas para
+                coordinar una jornada ordenada y armónica junto a tus
+                espectadores.</span
+              >
+            </div>
+          </li>
+          <li class="liston__item">
+            <span class="liston__number">2</span>
+            <div>
+              <strong class="liston__palabra">Invita</strong
+              ><span class="liston__texto"
+                >Comparte el enlace de tu sala para que los seguidores que
+                elijas se unan de forma rápida y sencilla.</span
+              >
+            </div>
+          </li>
+          <li class="liston__item">
+            <span class="liston__number">3</span>
+            <div>
+              <strong class="liston__palabra">Juega</strong
+              ><span class="liston__texto"
+                >Con los participantes definidos disfruta de este gran momento y
+                mantén siempre el control en todo momento.</span
+              >
+            </div>
+          </li>
+        </ol>
+        <p class="contenido__pie">
+          ¿Listo para empezar? Crea tu sala o únete a una ahora mismo.
+        </p>
+      </section>
+
+      <section
+        class="contenido__seccion vista-crear"
+        id="vista-crear"
+        role="tabpanel"
+      >
+        <!-- Formulario / opciones para crear sala (visible por defecto) -->
+        <h2 class="contenido__titulo">Crea tu sala al instante</h2>
+        <form id="form-crear-sala" autocomplete="off">
+          <!-- 1. Selección de Temática -->
+          <div class="form-group">
+            <label for="tematica">¿Cuál será la temática?</label>
+            <select id="tematica" name="tematica" required>
+              <option value="videojuegos" selected>Videojuegos</option>
+              <option value="deportes">Deportes / Reacción</option>
+              <option value="revisiones">Revisiones / Feedback</option>
+              <option value="musica">Música / DJ / Talento</option>
+              <option value="clases">Clases / Educación</option>
+              <option value="debates">Debates / Concursos</option>
+            </select>
+          </div>
+
+          <!-- 2. Sub-selección de Juego con Buscador (solo visible en Videojuegos) -->
+          <div class="form-group" id="grupo-juego">
+            <label for="buscar-juego">¿Qué vamos a jugar?</label>
+            <input
+              type="search"
+              id="buscar-juego"
+              placeholder="Buscar juego (ej. Mobile Legends, Valorant...)"
+              aria-label="Filtrar lista de juegos"
+            />
+            <select id="juego" name="juego" required>
+              <option value="mlbb">Mobile Legends: Bang Bang</option>
+              <option value="hok">Honor Of King</option>
+              <option value="lwr">LOL: Wild Rift</option>
+              <option value="mbs">Brawl Stars</option>
+              <option value="mcr">Clash Royale</option>
+              <option value="free">Free Fire</option>
+              <option value="pubg">PUBG Mobile</option>
+              <option value="gens">Genshin Impact</option>
+              <option value="cs2">Counter-Strike 2</option>
+              <option value="forn">Fornite</option>
+              <option value="cod">Call Of Duty: Warzone</option>
+              <option value="apex">Apex Legends</option>
+              <option value="val">Valorant</option>
+              <option value="tf">The Finals</option>
+              <option value="dota">Dota 2</option>
+              <option value="lol">League of Legends</option>
+              <option value="mine">Minecraft</option>
+              <option value="gta">Grand Theft Auto</option>
+              <option value="otro">Otro / Dinámica libre</option>
+            </select>
+          </div>
+
+          <!-- Campo dinámico si elige "Otro juego" -->
+          <div class="form-group hidden" id="grupo-otro-juego">
+            <label for="otro-juego">Nombre del juego</label>
+            <input
+              type="text"
+              id="otro-juego"
+              name="otro_juego"
+              placeholder="Ej. Fall Guys, Rocket League, Among Us"
+            />
+          </div>
+
+          <!-- 3. Datos generales de la sala -->
+          <div class="form-group">
+            <label for="titulo-sala">Título de la sala</label>
+            <input
+              type="text"
+              id="titulo-sala"
+              name="titulo_sala"
+              maxlength="60"
+              placeholder="Ej. Jugando clasificatoria con seguidores"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="anfitrion">Tu nombre o canal</label>
+            <input
+              type="text"
+              id="anfitrion"
+              name="anfitrion"
+              maxlength="40"
+              placeholder="Ej. TuUsuario"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="limite-invitados"
+              >Límite de invitados en fila (2 a 50)</label
+            >
+            <input
+              type="number"
+              id="limite-invitados"
+              name="limite_invitados"
+              min="2"
+              max="50"
+              value="10"
+              required
+            />
+          </div>
+
+          <!-- 4. Requisitos para los invitados (Dinámico por temática) -->
+          <fieldset class="form-group" id="bloque-requisitos">
+            <legend>Datos que pedirás a tus invitados</legend>
+            <p class="form-ayuda">
+              Por defecto siempre se pedirá su <strong>Nombre/Apodo</strong>, su
+              <strong>Plataforma</strong> (TikTok, Kick, YouTube, etc.) y su
+              <strong>Usuario</strong>. Marca los datos extra que necesites:
+            </p>
+            <div id="lista-requisitos" class="requisitos-grid">
+              <!-- Se llena dinámicamente con JavaScript -->
+            </div>
+          </fieldset>
+
+          <!-- 5. Regla rápida y aviso de caducidad -->
+          <div class="form-group">
+            <label for="regla-sala">Regla rápida (opcional)</label>
+            <input
+              type="text"
+              id="regla-sala"
+              name="regla_sala"
+              maxlength="80"
+              placeholder="Ej. Máximo 1 partida por persona, estar listo en sala"
+            />
+          </div>
+
+          <p class="aviso-caducidad">
+            Todas las salas tienen una duración máxima de
+            <strong>24 horas</strong> y se cierran automáticamente si no las
+            cierras antes.
+          </p>
+
+          <button type="submit" class="btn-crear">Crear sala</button>
+        </form>
+        <!-- Resultado al crear la sala -->
+        <div
+          id="resultado-sala"
+          class="resultado-sala hidden"
+          aria-live="polite"
+        >
+          <h3>¡Sala creada con éxito!</h3>
+          <p>Comparte este código de 6 dígitos en tu directo:</p>
+          <div class="codigo-box">
+            <strong id="codigo-generado">000000</strong>
+            <button type="button" id="btn-copiar-codigo">Copiar</button>
+          </div>
+          <p id="resumen-sala-creada"></p>
+        </div>
+      </section>
+
+      <section
+        class="contenido__seccion vista-unirse"
+        id="vista-unirse"
+        role="tabpanel"
+        hidden
+      >
+        <!-- Input de código / lista para unirse -->
+        <h2>Únete a una sala</h2>
+        <p>Escribe el código de 6 números que muestra el streamer.</p>
+        <form id="form-unirse" novalidate>
+          <label for="codigo">Código de la sala</label>
+          <input
+            id="codigo"
+            class="codigo"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="000000"
+            autocomplete="off"
+          />
+
+          <button class="boton" type="submit">Unirme</button>
+          <p class="estado" id="estado-unirse" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- <script type="module">
+      import { db } from "./firebase.js";
+      import {
+        collection,
+        addDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+      document.getElementById("crear").onclick = async () => {
+        const streamer = document.getElementById("streamer").value.trim();
+        if (!streamer) return alert("Escribe tu usuario de TikTok");
+
+        const sala = await addDoc(collection(db, "salas"), {
+          streamer,
+          abierta: true,
+          creada: serverTimestamp(),
+        });
+
+        const base =
+          location.origin + location.pathname.replace("index.html", "");
+        document.getElementById("enlace").value =
+          base + "sala.html?id=" + sala.id;
+        document.getElementById("irPanel").href = "panel.html?id=" + sala.id;
+        document.getElementById("resultado").hidden = false;
+      };
+
+      document.getElementById("copiar").onclick = () => {
+        navigator.clipboard.writeText(document.getElementById("enlace").value);
+      };
+    </script> -->
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

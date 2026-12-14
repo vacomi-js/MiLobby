@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unirme a la cola</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <main class="tarjeta">
+      <h1 id="titulo">Unirme a la cola</h1>
+      <form id="form">
+        <input id="usuarioTT" placeholder="Tu usuario de TikTok (@)" required />
+        <input id="nombreTT" placeholder="Tu nombre en TikTok" required />
+        <input id="idJuego" placeholder="ID de Mobile Legends" required />
+        <input id="nombreJuego" placeholder="Nombre en el juego (opcional)" />
+        <select id="rango" required>
+          <option value="">Rango actual</option>
+          <option>Guerrero</option>
+          <option>Élite</option>
+          <option>Maestro</option>
+          <option>Gran Maestro</option>
+          <option>Épico</option>
+          <option>Legend</option>
+          <option>Mítico</option>
+          <option>Honor Mítico</option>
+          <option>Gloria Mítica</option>
+          <option>Inmortal Mítico</option>
+        </select>
+        <select id="rol1" required>
+          <option value="">Rol principal</option>
+          <option>Tanque</option>
+          <option>Luchador</option>
+          <option>Asesino</option>
+          <option>Mago</option>
+          <option>Tirador</option>
+          <option>Soporte</option>
+        </select>
+        <select id="rol2">
+          <option value="">Rol secundario (opcional)</option>
+          <option>Tanque</option>
+          <option>Luchador</option>
+          <option>Asesino</option>
+          <option>Mago</option>
+          <option>Tirador</option>
+          <option>Soporte</option>
+        </select>
+        <button type="submit">Entrar a la cola</button>
+      </form>
+      <p id="mensaje"></p>
+    </main>
+
+    <script type="module">
+      import { db } from "./firebase.js";
+      import {
+        doc,
+        getDoc,
+        collection,
+        addDoc,
+        serverTimestamp,
+        getDocs,
+        query,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+      const salaId = new URLSearchParams(location.search).get("id");
+      const mensaje = document.getElementById("mensaje");
+      const claveLocal = "entrada_" + salaId;
+
+      const salaRef = doc(db, "salas", salaId);
+      const salaSnap = await getDoc(salaRef);
+      if (!salaSnap.exists()) {
+        document.getElementById("form").hidden = true;
+        mensaje.textContent = "Sala no encontrada.";
+      } else {
+        document.getElementById("titulo").textContent =
+          "Cola de " + salaSnap.data().streamer;
+        if (!salaSnap.data().abierta) {
+          document.getElementById("form").hidden = true;
+          mensaje.textContent = "La sala está cerrada por ahora.";
+        }
+      }
+
+      if (localStorage.getItem(claveLocal)) {
+        document.getElementById("form").hidden = true;
+        mensaje.textContent = "Ya estás en la cola. ¡Atento al stream!";
+      }
+
+      document.getElementById("form").onsubmit = async (e) => {
+        e.preventDefault();
+        const jugadores = collection(db, "salas", salaId, "jugadores");
+        const total = (await getDocs(query(jugadores))).size;
+
+        await addDoc(jugadores, {
+          usuarioTT: document.getElementById("usuarioTT").value.trim(),
+          nombreTT: document.getElementById("nombreTT").value.trim(),
+          idJuego: document.getElementById("idJuego").value.trim(),
+          nombreJuego: document.getElementById("nombreJuego").value.trim(),
+          rango: document.getElementById("rango").value,
+          rol1: document.getElementById("rol1").value,
+          rol2: document.getElementById("rol2").value,
+          estado: "espera",
+          orden: total,
+          creado: serverTimestamp(),
+        });
+
+        localStorage.setItem(claveLocal, "1");
+        document.getElementById("form").hidden = true;
+        mensaje.textContent = "¡Listo! Ya estás en la cola.";
+      };
+    </script>
+  </body>
+</html>

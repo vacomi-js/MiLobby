@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel del streamer</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <h1>Mi cola</h1>
+        <input id="buscar" placeholder="Buscar por usuario o nombre" />
+        <button id="toggleSala">Pausar sala</button>
+      </header>
+      <ul id="lista"></ul>
+    </main>
+
+    <script type="module">
+      import { db } from "./firebase.js";
+      import {
+        doc,
+        collection,
+        onSnapshot,
+        updateDoc,
+        deleteDoc,
+        writeBatch,
+        orderBy,
+        query,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+      const salaId = new URLSearchParams(location.search).get("id");
+      const salaRef = doc(db, "salas", salaId);
+      const lista = document.getElementById("lista");
+      const buscar = document.getElementById("buscar");
+      let jugadores = [];
+      let salaAbierta = true;
+
+      // Escuchar el estado de la sala
+      onSnapshot(salaRef, (s) => {
+        salaAbierta = s.data().abierta;
+        document.getElementById("toggleSala").textContent = salaAbierta
+          ? "Pausar sala"
+          : "Reabrir sala";
+      });
+
+      document.getElementById("toggleSala").onclick = () =>
+        updateDoc(salaRef, { abierta: !salaAbierta });
+
+      // Escuchar la cola en tiempo real
+      const q = query(
+        collection(db, "salas", salaId, "jugadores"),
+        orderBy("orden"),
+      );
+      onSnapshot(q, (snap) => {
+        jugadores = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        pintar();
+      });
+
+      buscar.oninput = pintar;
+
+      function pintar() {
+        const texto = buscar.value.toLowerCase();
+        lista.innerHTML = "";
+        jugadores.forEach((j, i) => {
+          const coincide = (j.usuarioTT + j.nombreTT)
+            .toLowerCase()
+            .includes(texto);
+          if (!coincide) return;
+
+          const li = document.createElement("li");
+          li.dataset.id = j.id;
+          li.className = "item " + j.estado;
+          li.innerHTML = `
+          <span class="num">${i + 1}</span>
+          <div class="datos">
+            <strong>${j.nombreTT}</strong> <small>${j.usuarioTT}</small><br>
+            ID: ${j.idJuego} · ${j.nombreJuego || "-"}<br>
+            ${j.rango} · ${j.rol1}${j.rol2 ? " / " + j.rol2 : ""}
+          </div>
+          <div class="acciones">
+            <button data-a="copiar">Copiar ID</button>
+            <button data-a="jugando">Jugando</button>
+            <button data-a="jugo">Jugó</button>
+            <button data-a="espera">Espera</button>
+            <button data-a="borrar">Eliminar</button>
+          </div>`;
+
+          li.querySelector(".acciones").onclick = (e) => {
+            const accion = e.target.dataset.a;
+            if (!accion) return;
+            if (accion === "copiar") navigator.clipboard.writeText(j.idJuego);
+            else if (accion === "borrar")
+              deleteDoc(doc(db, "salas", salaId, "jugadores", j.id));
+            else
+              updateDoc(doc(db, "salas", salaId, "jugadores", j.id), {
+                estado: accion,
+              });
+          };
+          lista.appendChild(li);
+        });
+      }
+
+      // Arrastrar y soltar para reordenar
+      new Sortable(lista, {
+        animation: 150,
+        onEnd: async () => {
+          const batch = writeBatch(db);
+          [...lista.children].forEach((li, i) => {
+            batch.update(doc(db, "salas", salaId, "jugadores", li.dataset.id), {
+              orden: i,
+            });
+          });
+          await batch.commit();
+        },
+      });
+    </script>
+  </body>
+</html>
