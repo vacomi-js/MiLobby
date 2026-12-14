@@ -1,0 +1,12 @@
+# Archivos del sistema macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Archivos del sistema Windows
+Thumbs.db
+Desktop.ini
+
+# Configuraciones locales de editores (Zed y VS Code)
+.zed/
+.vscode/
